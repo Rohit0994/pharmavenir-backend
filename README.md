@@ -1,3 +1,13 @@
+---
+title: PharmAvenir Backend
+emoji: 💊
+colorFrom: green
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # PharmAvenir Chatbot Backend
 
 FastAPI + ChromaDB + Gemini RAG service powering the chatbot widget on
