@@ -1,0 +1,25 @@
+# render.yaml — Render.com Blueprint for PharmAvenir Chatbot Backend
+#
+# When you connect this repo to Render, it detects this file and auto-configures
+# the service. You won't need to fill in build/start commands manually.
+#
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: pharmavenir-backend
+    runtime: python
+    plan: free
+    region: oregon                # change if you prefer (frankfurt, singapore, ohio, virginia)
+    branch: main
+    buildCommand: |
+      pip install --upgrade pip
+      pip install -r requirements.txt
+      python build_db.py
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false               # value entered manually in Render dashboard (kept secret)
+      - key: PYTHON_VERSION
+        value: "3.11.9"           # pin Python version for reproducible builds
